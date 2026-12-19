@@ -14,5 +14,14 @@
     <input type="range" id="size" min="1" max="100" value="10">
 
     <p>Selected size: <span id="sizeLabel">10</span> meters</p>
+
+    <script>
+        const slider = document.getElementById("size")
+        const size = document.getElementById("sizeLabel")
+
+        slider.addEventListener("input", () => {
+            size.textContent = slider.value;   
+        })
+    </script>
 </body>
 </html>
