@@ -58,10 +58,9 @@
     <p>Not everything that comes from space is an astriod. Then What are we looking at ?</p>
 
     <p>Explore how the size of an object from space can vary.</p>
-
-    <input type="range" id="size" min="1" max="100" value="10">
-
-    <p>Selected size: <span id="sizeLabel">10</span> meters</p>
+    <p>Move the slider to explore a distance from Earth.</p>
+    <input type="range" id="size" min="0" max="8000" step="10" value="150">
+    <p>Distance: <span id="sizeLabel">150 million km</span></p>
 
     <h2>Not Everything Is an Asteroid</h2>
 
@@ -158,23 +157,88 @@
     </div>
 
     <script>
-        const slider = document.getElementById("size")
-        const size = document.getElementById("sizeLabel")
+    const objectInfo = document.getElementById("objectInfo");
+    const slider = document.getElementById("size");
+    const sizeLabel = document.getElementById("sizeLabel");
 
-        slider.addEventListener("input", () => {
-            size.textContent = slider.value;   
-        })
+    const objects = {
+        "Asteroid": {
+            description: "A rocky or metallic body orbiting the Sun. Most known asteroids are found between Mars and Jupiter.",
+            distance: "Varies. Some asteroids pass relatively close to Earth; others orbit much farther away.",
+            type: "Solar-system body"
+        },
+        "Comet": {
+            description: "An icy body made of ice, dust and rock. When it approaches the Sun, material vaporises and can form a coma and tail.",
+            distance: "Varies greatly depending on its orbit. Some comets travel far beyond the planets.",
+            type: "Solar-system body"
+        },
+        "Meteoroid": {
+            description: "A small natural object travelling through space. Meteoroids can originate from asteroids or comets.",
+            distance: "No fixed distance. It can travel through space before encountering Earth's atmosphere.",
+            type: "Object in space"
+        },
+        "Meteor": {
+            description: "The streak of light produced when a meteoroid enters Earth's atmosphere.",
+            distance: "Occurs in Earth's atmosphere, roughly tens to over 100 km above the surface.",
+            type: "Atmospheric phenomenon"
+        },
+        "Meteorite": {
+            description: "A piece of a space object that survives its passage through the atmosphere and reaches the ground.",
+            distance: "Reaches Earth's surface: 0 km above ground.",
+            type: "Material on Earth"
+        },
+        "Dwarf Planet": {
+            description: "A nearly round body orbiting the Sun that has not cleared its orbital neighbourhood. Pluto is one example.",
+            distance: "Pluto's distance from Earth changes with its orbit, roughly 4.3–7.5 billion km.",
+            type: "Solar-system body"
+        }
+    };
 
-        function checkAnswer(answer) {
-            const verdict = document.getElementById("verdict");
-        
-            if (answer === "Meteor") {
-                verdict.textContent = "Correct! A meteor is the visible phenomenon produced when an object enters an atmosphere.";
-            } else {
-                verdict.textContent = "Not quite. Remember: a meteor is the visible streak of light.";
-            }
+    let selectedObject = null;
+
+    function showInfo(name) {
+        const object = objects[name];
+
+        if (!object) return;
+
+        selectedObject = name;
+
+        objectInfo.innerHTML = `
+            <h3>${name}</h3>
+            <p>${object.description}</p>
+            <p><strong>Category:</strong> ${object.type}</p>
+            <p><strong>Distance from Earth:</strong> ${object.distance}</p>
+        `;
+
+        updateDistance();
+    }
+
+    function updateDistance() {
+        if (!selectedObject) {
+            sizeLabel.textContent = slider.value;
+            return;
         }
 
+        const distance = Number(slider.value);
+
+        sizeLabel.textContent = distance.toLocaleString() + " million km";
+
+        const distanceInfo = document.getElementById("sliderDistance");
+
+        if (distanceInfo) {
+            distanceInfo.textContent =
+                `Your selected distance: ${distance.toLocaleString()} million km from Earth.`;
+        }
+    }
+
+    slider.addEventListener("input", updateDistance);
+
+    const distanceInfo = document.createElement("p");
+    distanceInfo.id = "sliderDistance";
+    distanceInfo.textContent = "Select an object, then move the slider to explore distances.";
+    slider.parentElement.appendChild(distanceInfo);
+
+    updateDistance();
     </script>
 </body>
 </html>
