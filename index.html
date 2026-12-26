@@ -61,6 +61,18 @@
         <p>Material that survives atmospheric passage and reaches the ground.</p>
     </section>
 
+    <h2>Can You Identify It?</h2>
+
+    <p>An object enters Earth's atmosphere and produces a visible streak of light. What is it called?</p>
+
+    <div>
+        <button onclick="checkAnswer('Meteoroid')">Meteoroid</button>
+        <button onclick="checkAnswer('Meteor')">Meteor</button>
+        <button onclick="checkAnswer('Meteorite')">Meteorite</button>
+    </div>
+
+    <p id="verdict"></p>
+
     <script>
         const slider = document.getElementById("size")
         const size = document.getElementById("sizeLabel")
@@ -68,6 +80,17 @@
         slider.addEventListener("input", () => {
             size.textContent = slider.value;   
         })
+
+        function checkAnswer(answer) {
+            const verdict = document.getElementById("verdict");
+        
+            if (answer === "Meteor") {
+                verdict.textContent = "Correct! A meteor is the visible phenomenon produced when an object enters an atmosphere.";
+            } else {
+                verdict.textContent = "Not quite. Remember: a meteor is the visible streak of light.";
+            }
+        }
+
     </script>
 </body>
 </html>
