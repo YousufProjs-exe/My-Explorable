@@ -57,10 +57,13 @@
     <h1>What Exactly Is Falling From Space?!</h1>
     <p>Not everything that comes from space is an astriod. Then What are we looking at ?</p>
 
-    <p>Explore how the size of an object from space can vary.</p>
-    <p>Move the slider to explore a distance from Earth.</p>
-    <input type="range" id="size" min="0" max="8000" step="10" value="150">
-    <p>Distance: <span id="sizeLabel">150 million km</span></p>
+    <h3>Distance from Earth</h3>
+    <p>Choose a distance and see how far away the selected object would be.</p>
+
+    <input type="range" id="size" min="0" max="8000" step="1" value="150">
+
+    <p id="sizeLabel">150 million km</p>
+    <p id="sliderDistance"></p>
 
     <h2>Not Everything Is an Asteroid</h2>
 
@@ -157,88 +160,89 @@
     </div>
 
     <script>
-    const objectInfo = document.getElementById("objectInfo");
-    const slider = document.getElementById("size");
-    const sizeLabel = document.getElementById("sizeLabel");
-
-    const objects = {
-        "Asteroid": {
-            description: "A rocky or metallic body orbiting the Sun. Most known asteroids are found between Mars and Jupiter.",
-            distance: "Varies. Some asteroids pass relatively close to Earth; others orbit much farther away.",
-            type: "Solar-system body"
-        },
-        "Comet": {
-            description: "An icy body made of ice, dust and rock. When it approaches the Sun, material vaporises and can form a coma and tail.",
-            distance: "Varies greatly depending on its orbit. Some comets travel far beyond the planets.",
-            type: "Solar-system body"
-        },
-        "Meteoroid": {
-            description: "A small natural object travelling through space. Meteoroids can originate from asteroids or comets.",
-            distance: "No fixed distance. It can travel through space before encountering Earth's atmosphere.",
-            type: "Object in space"
-        },
-        "Meteor": {
-            description: "The streak of light produced when a meteoroid enters Earth's atmosphere.",
-            distance: "Occurs in Earth's atmosphere, roughly tens to over 100 km above the surface.",
-            type: "Atmospheric phenomenon"
-        },
-        "Meteorite": {
-            description: "A piece of a space object that survives its passage through the atmosphere and reaches the ground.",
-            distance: "Reaches Earth's surface: 0 km above ground.",
-            type: "Material on Earth"
-        },
-        "Dwarf Planet": {
-            description: "A nearly round body orbiting the Sun that has not cleared its orbital neighbourhood. Pluto is one example.",
-            distance: "Pluto's distance from Earth changes with its orbit, roughly 4.3–7.5 billion km.",
-            type: "Solar-system body"
-        }
-    };
-
-    let selectedObject = null;
-
-    function showInfo(name) {
-        const object = objects[name];
-
-        if (!object) return;
-
-        selectedObject = name;
-
-        objectInfo.innerHTML = `
-            <h3>${name}</h3>
-            <p>${object.description}</p>
-            <p><strong>Category:</strong> ${object.type}</p>
-            <p><strong>Distance from Earth:</strong> ${object.distance}</p>
-        `;
-
-        updateDistance();
-    }
-
-    function updateDistance() {
-        if (!selectedObject) {
-            sizeLabel.textContent = slider.value;
-            return;
-        }
-
-        const distance = Number(slider.value);
-
-        sizeLabel.textContent = distance.toLocaleString() + " million km";
-
+        const objectInfo = document.getElementById("objectInfo");
+        const slider = document.getElementById("size");
+        const sizeLabel = document.getElementById("sizeLabel");
         const distanceInfo = document.getElementById("sliderDistance");
 
-        if (distanceInfo) {
-            distanceInfo.textContent =
-                `Your selected distance: ${distance.toLocaleString()} million km from Earth.`;
+        const objects = {
+            "Asteroid": {
+                description: "A rocky or metallic body orbiting the Sun. Most known asteroids are found between Mars and Jupiter.",
+                type: "Solar-system body"
+            },
+            "Comet": {
+                description: "An icy body made of ice, dust and rock. Near the Sun, it can develop a coma and tail.",
+                type: "Solar-system body"
+            },
+            "Meteoroid": {
+                description: "A small natural object travelling through space. It can originate from an asteroid or comet.",
+                type: "Object in space"
+            },
+            "Meteor": {
+                description: "The streak of light produced when a meteoroid enters Earth's atmosphere.",
+                type: "Atmospheric phenomenon"
+            },
+            "Meteorite": {
+                description: "Material from a space object that survives its passage through the atmosphere and reaches the ground.",
+                type: "Material on Earth"
+            },
+            "Dwarf Planet": {
+                description: "A nearly round body orbiting the Sun that has not cleared its orbital neighbourhood. Pluto is one example.",
+                type: "Solar-system body"
+            }
+        };
+
+        let selectedObject = null;
+
+        function showInfo(name) {
+            const object = objects[name];
+        
+            if (!object) return;
+        
+            selectedObject = name;
+        
+            objectInfo.innerHTML = `
+                <h3>${name}</h3>
+                <p>${object.description}</p>
+                <p><strong>Category:</strong> ${object.type}</p>
+            `;
+        
+            updateDistance();
         }
-    }
 
-    slider.addEventListener("input", updateDistance);
+        function updateDistance() {
+            const distance = Number(slider.value);
+            const km = distance * 1000000;
+            const au = km / 149597870.7;
+            const lightMinutes = km / 299792.458 / 60;
+        
+            sizeLabel.textContent =
+                distance.toLocaleString() + " million km";
+        
+            let lightTime;
+        
+            if (lightMinutes < 1) {
+                lightTime = (lightMinutes * 60).toFixed(2) + " seconds";
+            } else if (lightMinutes < 60) {
+                lightTime = lightMinutes.toFixed(2) + " minutes";
+            } else {
+                lightTime = (lightMinutes / 60).toFixed(2) + " hours";
+            }
+        
+            distanceInfo.innerHTML = `
+                ${selectedObject
+                    ? `<strong>${selectedObject}</strong> at this hypothetical distance from Earth.`
+                    : "Select an object on the map to explore its distance."}
+                <p><strong>Kilometres:</strong> ${km.toLocaleString("en-IN")} km</p>
+                <p><strong>Astronomical units:</strong> ${au.toFixed(3)} AU</p>
+                <p><strong>Light travel time:</strong> ${lightTime}</p>
+            `;
+        }
 
-    const distanceInfo = document.createElement("p");
-    distanceInfo.id = "sliderDistance";
-    distanceInfo.textContent = "Select an object, then move the slider to explore distances.";
-    slider.parentElement.appendChild(distanceInfo);
+        slider.addEventListener("input", updateDistance);
 
-    updateDistance();
+        updateDistance();
     </script>
+
 </body>
 </html>
