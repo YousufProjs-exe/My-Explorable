@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+    <title>What Exactly Is Falling From Space?!</title>
     <style>
         body {
             background: #101522;
@@ -40,6 +40,37 @@
 
         .solar-map text {
             user-select: none;
+            font-family: Arial, sans-serif;
+        }
+
+        .orbit {
+            fill: none;
+            stroke: #344052;
+            stroke-width: 1;
+        }
+
+        .clickable {
+            cursor: pointer;
+        }
+
+        .planet {
+            stroke: #101522;
+            stroke-width: 1;
+        }
+
+        .object-label {
+            fill: #e8edf7;
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        .clickable:hover .planet {
+            stroke: white;
+            stroke-width: 2;
+        }
+
+        .clickable:hover .object-label {
+            fill: #75c9ff;
         }
 
         #objectInfo {
@@ -48,110 +79,144 @@
             margin-top: 15px;
             min-height: 55px;
         }
-
     </style>
-
-    <title>Explorable!</title>
 </head>
 <body>
     <h1>What Exactly Is Falling From Space?!</h1>
-    <p>Not everything that comes from space is an astriod. Then What are we looking at ?</p>
+
+    <p>Not everything that comes from space is an asteroid. Then what are we looking at?</p>
 
     <h3>Distance from Earth</h3>
     <p>Choose a distance and see how far away the selected object would be.</p>
 
     <input type="range" id="size" min="0" max="8000" step="1" value="150">
-
     <p id="sizeLabel">150 million km</p>
-    <p id="sliderDistance"></p>
+    <div id="sliderDistance"></div>
 
     <h2>Not Everything Is an Asteroid</h2>
 
     <section>
         <h3>Asteroid</h3>
-        <p>Leftover building blocks from the violent birth of our solar system 4.6 billion years ago. Most of these battered chunks of rock and metal are trapped in a cosmic traffic jam between Mars and Jupiter, though a few wander dangerously close to Earth's lane.</p>
+        <p>Rocky or metallic remnants from the early solar system. Most sit between Mars and Jupiter, though some cross Earth's orbit.</p>
     </section>
-    
+
     <section>
         <h3>Comet</h3>
-        <p>Ancient dirty snowballs packed with frozen gases, rock, and dust that lurk in the freezing dark past Neptune. When gravity flings one toward the inner solar system, solar heat vaporizes its ice, blasting out a glowing atmosphere and a tail that can stretch for millions of miles.</p>
+        <p>Icy bodies from the outer solar system that release gas and dust near the Sun, forming a coma and tail.</p>
     </section>
-    
+
     <section>
         <h3>Meteoroid</h3>
-        <p>The shrapnel of space—anything from a speck of comet dust to a boulder knocked loose when two asteroids smash together. As long as it is drifting through the vacuum of space and hasn't hit an atmosphere yet, it's a meteoroid.</p>
+        <p>Small rock or debris drifting in space before hitting an atmosphere.</p>
     </section>
-    
+
     <section>
         <h3>Meteor</h3>
-        <p>Not a rock at all, just the streak of light you see when a space pebble slams into Earth's upper atmosphere at tens of thousands of miles per hour. Friction doesn't actually burn it up—the rock compresses the air in front of it so violently that the air glows white-hot.</p>
+        <p>The light streak produced when a meteoroid burns up in Earth's atmosphere.</p>
     </section>
-    
+
     <section>
         <h3>Meteorite</h3>
-        <p>The rare survivors. Most space rocks vaporize miles above our heads, so if a chunk actually survives the fiery plunge and thuds into the ground, scientists treat it like a free sample return mission from deep space.</p>
+        <p>A fragment that survives atmospheric entry and lands on Earth.</p>
     </section>
-    
+
     <section>
         <h3>Dwarf Planet</h3>
-        <p>Worlds big enough for their own gravity to crush them into a sphere, yet too small to bully other objects out of their orbital path. Pluto is the famous example, sharing its icy neighborhood with thousands of other Kuiper Belt objects. In our solar system, we have got Pluto.</p>
+        <p>Objects massive enough to be rounded by gravity, but not massive enough to clear their orbital neighborhood (e.g., Pluto).</p>
     </section>
 
     <h2>Explore the Solar System</h2>
     <p>Click on an object to learn what it is.</p>
 
     <div class="solar-map">
-        <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
-
-            <g fill="none" stroke="#344052" stroke-width="1">
-                <ellipse cx="350" cy="210" rx="65" ry="45"/>
-                <ellipse cx="350" cy="210" rx="110" ry="75"/>
-                <ellipse cx="350" cy="210" rx="160" ry="110"/>
-                <ellipse cx="350" cy="210" rx="215" ry="145"/>
-                <ellipse cx="350" cy="210" rx="275" ry="185"/>
+        <svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg">
+            <g class="orbit">
+                <ellipse cx="350" cy="235" rx="48" ry="32" />
+                <ellipse cx="350" cy="235" rx="75" ry="50" />
+                <ellipse cx="350" cy="235" rx="105" ry="70" />
+                <ellipse cx="350" cy="235" rx="140" ry="94" />
+                <ellipse cx="350" cy="235" rx="190" ry="128" />
+                <ellipse cx="350" cy="235" rx="235" ry="158" />
+                <ellipse cx="350" cy="235" rx="280" ry="188" />
+                <ellipse cx="350" cy="235" rx="325" ry="218" />
             </g>
 
-            <circle cx="350" cy="210" r="23" fill="#f5c451"/>
-
-            <g onclick="showInfo('Asteroid')" style="cursor:pointer">
-                <circle cx="510" cy="210" r="3" fill="#a8a8a8"/>
-                <circle cx="500" cy="194" r="3" fill="#a8a8a8"/>
-                <circle cx="503" cy="228" r="3" fill="#a8a8a8"/>
-                <circle cx="520" cy="225" r="3" fill="#a8a8a8"/>
-                <circle cx="515" cy="190" r="3" fill="#a8a8a8"/>
-                <text x="510" y="250" fill="white" font-size="12">Asteroids</text>
+            <g>
+                <circle cx="350" cy="235" r="19" fill="#f5c451" />
+                <text x="350" y="269" text-anchor="middle" fill="#f5c451" font-size="12">Sun</text>
             </g>
 
-            <g onclick="showInfo('Comet')" style="cursor:pointer">
-                <path d="M 90 70 L 155 105" stroke="#75c9ff" stroke-width="3"/>
-                <circle cx="155" cy="105" r="6" fill="#75c9ff"/>
-                <text x="85" y="55" fill="white" font-size="12">Comet</text>
+            <g class="clickable" data-object="Mercury">
+                <circle class="planet" cx="398" cy="235" r="4" fill="#aaa" />
+                <text class="object-label" x="398" y="220" text-anchor="middle">Mercury</text>
             </g>
 
-            <g onclick="showInfo('Meteoroid')" style="cursor:pointer">
-                <circle cx="435" cy="115" r="5" fill="#d0d0d0"/>
-                <text x="445" y="110" fill="white" font-size="12">Meteoroid</text>
+            <g class="clickable" data-object="Venus">
+                <circle class="planet" cx="425" cy="235" r="6" fill="#d9b477" />
+                <text class="object-label" x="425" y="254" text-anchor="middle">Venus</text>
             </g>
 
-            <g onclick="showInfo('Meteor')" style="cursor:pointer">
-                <path d="M 270 155 L 290 175" stroke="#ffbd69" stroke-width="4"/>
-                <text x="230" y="145" fill="white" font-size="12">Meteor</text>
+            <g class="clickable" data-object="Earth">
+                <circle class="planet" cx="455" cy="235" r="7" fill="#559be9" />
+                <text class="object-label" x="455" y="218" text-anchor="middle">Earth</text>
             </g>
 
-            <circle cx="350" cy="100" r="9" fill="#559be9"/>
-            <text x="365" y="98" fill="white" font-size="12">Earth</text>
-
-            <g onclick="showInfo('Meteorite')" style="cursor:pointer">
-                <path d="M 350 110 L 350 125" stroke="#d0d0d0" stroke-width="2"/>
-                <circle cx="350" cy="130" r="5" fill="#b5a18a"/>
-                <text x="360" y="140" fill="white" font-size="12">Meteorite</text>
+            <g class="clickable" data-object="Mars">
+                <circle class="planet" cx="490" cy="235" r="5" fill="#d66b4d" />
+                <text class="object-label" x="490" y="254" text-anchor="middle">Mars</text>
             </g>
 
-            <g onclick="showInfo('Dwarf Planet')" style="cursor:pointer">
-                <circle cx="90" cy="210" r="8" fill="#b9a3e3"/>
-                <text x="55" y="235" fill="white" font-size="12">Pluto</text>
+            <g class="clickable" data-object="Asteroid">
+                <circle cx="515" cy="210" r="2.5" fill="#aaa" />
+                <circle cx="525" cy="220" r="3" fill="#aaa" />
+                <circle cx="535" cy="235" r="2.5" fill="#aaa" />
+                <circle cx="520" cy="248" r="2" fill="#aaa" />
+                <circle cx="540" cy="255" r="3" fill="#aaa" />
+                <circle cx="545" cy="215" r="2" fill="#aaa" />
+                <circle cx="510" cy="260" r="2.5" fill="#aaa" />
+                <text class="object-label" x="530" y="280" text-anchor="middle">Asteroid belt</text>
             </g>
 
+            <g class="clickable" data-object="Jupiter">
+                <circle class="planet" cx="540" cy="235" r="12" fill="#c99b72" />
+                <text class="object-label" x="540" y="207" text-anchor="middle">Jupiter</text>
+            </g>
+
+            <g class="clickable" data-object="Saturn">
+                <ellipse cx="585" cy="235" rx="17" ry="6" fill="none" stroke="#d8c18b" stroke-width="3" />
+                <circle class="planet" cx="585" cy="235" r="9" fill="#d8c18b" />
+                <text class="object-label" x="585" y="258" text-anchor="middle">Saturn</text>
+            </g>
+
+            <g class="clickable" data-object="Uranus">
+                <circle class="planet" cx="630" cy="235" r="8" fill="#82cbd1" />
+                <text class="object-label" x="630" y="214" text-anchor="middle">Uranus</text>
+            </g>
+
+            <g class="clickable" data-object="Neptune">
+                <circle class="planet" cx="675" cy="235" r="8" fill="#4779d4" />
+                <text class="object-label" x="675" y="258" text-anchor="middle">Neptune</text>
+            </g>
+
+            <g class="clickable" data-object="Comet">
+                <path d="M 95 85 L 175 130" stroke="#75c9ff" stroke-width="3" opacity="0.7" />
+                <circle class="planet" cx="175" cy="130" r="7" fill="#75c9ff" />
+                <text class="object-label" x="95" y="72">Comet</text>
+            </g>
+
+            <g class="clickable" data-object="Meteoroid">
+                <circle class="planet" cx="170" cy="350" r="5" fill="#d0d0d0" />
+                <text class="object-label" x="180" y="354">Meteoroid</text>
+            </g>
+
+            <g class="clickable" data-object="Dwarf Planet">
+                <circle class="planet" cx="95" cy="235" r="7" fill="#b9a3e3" />
+                <text class="object-label" x="95" y="256" text-anchor="middle">Pluto</text>
+            </g>
+
+            <text x="350" y="455" text-anchor="middle" fill="#8d9bb2" font-size="10">
+                Simplified diagram — distances and planet sizes are not to scale.
+            </text>
         </svg>
     </div>
 
@@ -166,79 +231,41 @@
         const distanceInfo = document.getElementById("sliderDistance");
 
         const objects = {
-            "Mercury": {
-                description: "The smallest planet and the closest planet to the Sun.",
-                type: "Terrestrial planet"
-            },
-            "Venus": {
-                description: "The second planet from the Sun, with an extremely hot surface.",
-                type: "Terrestrial planet"
-            },
-            "Earth": {
-                description: "Our home planet. The only world currently known to support life.",
-                type: "Terrestrial planet"
-            },
-            "Mars": {
-                description: "The fourth planet from the Sun, often called the Red Planet.",
-                type: "Terrestrial planet"
-            },
-            "Jupiter": {
-                description: "The largest planet in our solar system. A gas giant.",
-                type: "Gas giant"
-            },
-            "Saturn": {
-                description: "A gas giant known for its prominent ring system.",
-                type: "Gas giant"
-            },
-            "Uranus": {
-                description: "An ice giant that rotates with an extreme tilt.",
-                type: "Ice giant"
-            },
-            "Neptune": {
-                description: "A distant ice giant with powerful winds.",
-                type: "Ice giant"
-            },
-            "Asteroid": {
-                description: "A rocky or metallic body orbiting the Sun. Most known asteroids are found between Mars and Jupiter.",
-                type: "Solar-system body"
-            },
-            "Comet": {
-                description: "An icy body made of ice, dust and rock. Near the Sun, it can develop a coma and tail.",
-                type: "Solar-system body"
-            },
-            "Meteoroid": {
-                description: "A small natural object travelling through space. It can originate from an asteroid or comet.",
-                type: "Object in space"
-            },
-            "Meteor": {
-                description: "The streak of light produced when a meteoroid enters Earth's atmosphere.",
-                type: "Atmospheric phenomenon"
-            },
-            "Meteorite": {
-                description: "Material from a space object that survives its passage through the atmosphere and reaches the ground.",
-                type: "Material on Earth"
-            },
-            "Dwarf Planet": {
-                description: "A nearly round body orbiting the Sun that has not cleared its orbital neighbourhood. Pluto is one example.",
-                type: "Solar-system body"
-            }
+            "Mercury": { description: "The smallest planet and the closest planet to the Sun.", type: "Terrestrial planet" },
+            "Venus": { description: "The second planet from the Sun, with an extremely hot surface.", type: "Terrestrial planet" },
+            "Earth": { description: "Our home planet. The only world currently known to support life.", type: "Terrestrial planet" },
+            "Mars": { description: "The fourth planet from the Sun, often called the Red Planet.", type: "Terrestrial planet" },
+            "Jupiter": { description: "The largest planet in our solar system. A gas giant.", type: "Gas giant" },
+            "Saturn": { description: "A gas giant known for its prominent ring system.", type: "Gas giant" },
+            "Uranus": { description: "An ice giant that rotates with an extreme tilt.", type: "Ice giant" },
+            "Neptune": { description: "A distant ice giant with powerful winds.", type: "Ice giant" },
+            "Asteroid": { description: "A rocky or metallic body orbiting the Sun. Most known asteroids are found between Mars and Jupiter.", type: "Solar-system body" },
+            "Comet": { description: "An icy body made of ice, dust and rock. Near the Sun, it can develop a coma and tail.", type: "Solar-system body" },
+            "Meteoroid": { description: "A small natural object travelling through space. It can originate from an asteroid or comet.", type: "Object in space" },
+            "Dwarf Planet": { description: "A nearly round body orbiting the Sun that has not cleared its orbital neighbourhood. Pluto is one example.", type: "Solar-system body" }
         };
 
         let selectedObject = null;
 
-        function showInfo(name) {
-            const object = objects[name];
-        
-            if (!object) return;
-        
+        function renderObjectInfo(name) {
+            const obj = objects[name];
+            if (!obj) return;
+
             selectedObject = name;
-        
-            objectInfo.innerHTML = `
-                <h3>${name}</h3>
-                <p>${object.description}</p>
-                <p><strong>Category:</strong> ${object.type}</p>
-            `;
-        
+            objectInfo.replaceChildren();
+
+            const heading = document.createElement("h3");
+            heading.textContent = name;
+
+            const desc = document.createElement("p");
+            desc.textContent = obj.description;
+
+            const category = document.createElement("p");
+            const catLabel = document.createElement("strong");
+            catLabel.textContent = "Category: ";
+            category.append(catLabel, obj.type);
+
+            objectInfo.append(heading, desc, category);
             updateDistance();
         }
 
@@ -247,34 +274,51 @@
             const km = distance * 1000000;
             const au = km / 149597870.7;
             const lightMinutes = km / 299792.458 / 60;
-        
-            sizeLabel.textContent =
-                distance.toLocaleString() + " million km";
-        
+
+            sizeLabel.textContent = `${distance.toLocaleString()} million km`;
+
             let lightTime;
-        
             if (lightMinutes < 1) {
-                lightTime = (lightMinutes * 60).toFixed(2) + " seconds";
+                lightTime = `${(lightMinutes * 60).toFixed(2)} seconds`;
             } else if (lightMinutes < 60) {
-                lightTime = lightMinutes.toFixed(2) + " minutes";
+                lightTime = `${lightMinutes.toFixed(2)} minutes`;
             } else {
-                lightTime = (lightMinutes / 60).toFixed(2) + " hours";
+                lightTime = `${(lightMinutes / 60).toFixed(2)} hours`;
             }
-        
-            distanceInfo.innerHTML = `
-                ${selectedObject
-                    ? `<strong>${selectedObject}</strong> at this hypothetical distance from Earth.`
-                    : "Select an object on the map to explore its distance."}
-                <p><strong>Kilometres:</strong> ${km.toLocaleString("en-IN")} km</p>
-                <p><strong>Astronomical units:</strong> ${au.toFixed(3)} AU</p>
-                <p><strong>Light travel time:</strong> ${lightTime}</p>
-            `;
+
+            distanceInfo.replaceChildren();
+
+            const lead = document.createElement("p");
+            if (selectedObject) {
+                const strong = document.createElement("strong");
+                strong.textContent = selectedObject;
+                lead.append(strong, " at this hypothetical distance from Earth.");
+            } else {
+                lead.textContent = "Select an object on the map to explore its distance.";
+            }
+
+            const makeRow = (label, value) => {
+                const p = document.createElement("p");
+                const strong = document.createElement("strong");
+                strong.textContent = `${label}: `;
+                p.append(strong, value);
+                return p;
+            };
+
+            distanceInfo.append(
+                lead,
+                makeRow("Kilometres", `${km.toLocaleString()} km`),
+                makeRow("Astronomical units", `${au.toFixed(3)} AU`),
+                makeRow("Light travel time", lightTime)
+            );
         }
 
-        slider.addEventListener("input", updateDistance);
+        document.querySelectorAll(".clickable[data-object]").forEach((el) => {
+            el.addEventListener("click", () => renderObjectInfo(el.dataset.object));
+        });
 
+        slider.addEventListener("input", updateDistance);
         updateDistance();
     </script>
-
 </body>
 </html>
