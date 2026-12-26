@@ -27,6 +27,28 @@
             accent-color: #91b9ff;
             cursor: pointer;
         }
+
+        .solar-map {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .solar-map svg {
+            width: 100%;
+            display: block;
+        }
+
+        .solar-map text {
+            user-select: none;
+        }
+
+        #objectInfo {
+            border-left: 2px solid #91b9ff;
+            padding: 12px;
+            margin-top: 15px;
+            min-height: 55px;
+        }
+
     </style>
 
     <title>Explorable!</title>
@@ -41,12 +63,9 @@
 
     <p>Selected size: <span id="sizeLabel">10</span> meters</p>
 
-    <h2>Firstly, One Object - Three Stages</h2>
-
-
     <h2>Not Everything Is an Asteroid</h2>
 
-        <section>
+    <section>
         <h3>Asteroid</h3>
         <p>Leftover building blocks from the violent birth of our solar system 4.6 billion years ago. Most of these battered chunks of rock and metal are trapped in a cosmic traffic jam between Mars and Jupiter, though a few wander dangerously close to Earth's lane.</p>
     </section>
@@ -73,21 +92,70 @@
     
     <section>
         <h3>Dwarf Planet</h3>
-        <p>Worlds big enough for their own gravity to crush them into a sphere, yet too small to bully other objects out of their orbital path. Pluto is the famous example, sharing its icy neighborhood with thousands of other Kuiper Belt objects.</p>
+        <p>Worlds big enough for their own gravity to crush them into a sphere, yet too small to bully other objects out of their orbital path. Pluto is the famous example, sharing its icy neighborhood with thousands of other Kuiper Belt objects. In our solar system, we have got Pluto.</p>
     </section>
 
+    <h2>Explore the Solar System</h2>
+    <p>Click on an object to learn what it is.</p>
 
-    <h2>Can You Identify It?</h2>
+    <div class="solar-map">
+        <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
 
-    <p>An object enters Earth's atmosphere and produces a visible streak of light. What is it called?</p>
+            <g fill="none" stroke="#344052" stroke-width="1">
+                <ellipse cx="350" cy="210" rx="65" ry="45"/>
+                <ellipse cx="350" cy="210" rx="110" ry="75"/>
+                <ellipse cx="350" cy="210" rx="160" ry="110"/>
+                <ellipse cx="350" cy="210" rx="215" ry="145"/>
+                <ellipse cx="350" cy="210" rx="275" ry="185"/>
+            </g>
 
-    <div>
-        <button onclick="checkAnswer('Meteoroid')">Meteoroid</button>
-        <button onclick="checkAnswer('Meteor')">Meteor</button>
-        <button onclick="checkAnswer('Meteorite')">Meteorite</button>
+            <circle cx="350" cy="210" r="23" fill="#f5c451"/>
+
+            <g onclick="showInfo('Asteroid')" style="cursor:pointer">
+                <circle cx="510" cy="210" r="3" fill="#a8a8a8"/>
+                <circle cx="500" cy="194" r="3" fill="#a8a8a8"/>
+                <circle cx="503" cy="228" r="3" fill="#a8a8a8"/>
+                <circle cx="520" cy="225" r="3" fill="#a8a8a8"/>
+                <circle cx="515" cy="190" r="3" fill="#a8a8a8"/>
+                <text x="510" y="250" fill="white" font-size="12">Asteroids</text>
+            </g>
+
+            <g onclick="showInfo('Comet')" style="cursor:pointer">
+                <path d="M 90 70 L 155 105" stroke="#75c9ff" stroke-width="3"/>
+                <circle cx="155" cy="105" r="6" fill="#75c9ff"/>
+                <text x="85" y="55" fill="white" font-size="12">Comet</text>
+            </g>
+
+            <g onclick="showInfo('Meteoroid')" style="cursor:pointer">
+                <circle cx="435" cy="115" r="5" fill="#d0d0d0"/>
+                <text x="445" y="110" fill="white" font-size="12">Meteoroid</text>
+            </g>
+
+            <g onclick="showInfo('Meteor')" style="cursor:pointer">
+                <path d="M 270 155 L 290 175" stroke="#ffbd69" stroke-width="4"/>
+                <text x="230" y="145" fill="white" font-size="12">Meteor</text>
+            </g>
+
+            <circle cx="350" cy="100" r="9" fill="#559be9"/>
+            <text x="365" y="98" fill="white" font-size="12">Earth</text>
+
+            <g onclick="showInfo('Meteorite')" style="cursor:pointer">
+                <path d="M 350 110 L 350 125" stroke="#d0d0d0" stroke-width="2"/>
+                <circle cx="350" cy="130" r="5" fill="#b5a18a"/>
+                <text x="360" y="140" fill="white" font-size="12">Meteorite</text>
+            </g>
+
+            <g onclick="showInfo('Dwarf Planet')" style="cursor:pointer">
+                <circle cx="90" cy="210" r="8" fill="#b9a3e3"/>
+                <text x="55" y="235" fill="white" font-size="12">Pluto</text>
+            </g>
+
+        </svg>
     </div>
 
-    <p id="verdict"></p>
+    <div id="objectInfo">
+        <p>Select something on the map.</p>
+    </div>
 
     <script>
         const slider = document.getElementById("size")
